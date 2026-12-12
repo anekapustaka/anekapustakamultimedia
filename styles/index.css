@@ -457,6 +457,11 @@ main {
   justify-content: center;
 }
 
+.detail-title {
+    white-space: pre-line;
+    line-height: 1.5;
+}
+
 .detail-container {
   display: flex;
   flex-direction: row;

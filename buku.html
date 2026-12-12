@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
@@ -36,6 +37,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="images/logocv.png" sizes="32x32">
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="styles/index.css" />
   <link rel="stylesheet" href="styles/slider.css">
@@ -45,33 +47,53 @@
   <link rel="stylesheet" href="styles/form.css">
   <link rel="stylesheet" href="styles/faq.css">
   <link rel="stylesheet" href="styles/footer.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   <link href="https://fonts.googleapis.com/css2?family=Cardo&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- CSS judul buku -->
+  <style>
+    .detail-title {
+      white-space: normal;
+      line-height: 1.5;
+    }
+
+    .detail-title br {
+      display: block;
+      content: "";
+      margin-bottom: 3px;
+    }
+  </style>
+
 </head>
-  
+
 <body>
+
 <header class="main-header" role="banner">
   <div class="header-container">
+
     <div class="logo-text-container">
       <div class="logo-circle">
         <img src="images/logocv.png" alt="logo">
       </div>
+
       <div class="company-text">
         <h2>CV. ANEKA PUSTAKA MULTIMEDIA</h2>
         <h3>Penerbit, Percetakan, dan Distributor / Perdagangan Umum</h3>
       </div>
     </div>
+
     <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
     <label for="menu-toggle" class="hamburger-btn">
       <span></span>
       <span></span>
       <span></span>
     </label>
+
     <nav class="nav-menu">
       <a href="index.html">Beranda</a>
       <a href="services.html">Layanan</a>
@@ -80,185 +102,450 @@
       <a href="etalase.html">Etalase</a>
       <a href="about.html">Tentang Kami</a>
     </nav>
+
   </div>
 </header>
 
 <section class="detail-section">
+
   <div class="detail-container">
-    
+
     <div class="detail-image">
-      <img id="cover-image" src="" alt="Memuat gambar..." style="opacity:0; transition:opacity .3s;">
+
+      <img id="cover-image" src="" alt="Memuat gambar..."
+        style="opacity:0; transition:opacity .3s;">
+
       <div class="image-extra-text">
-        <p><strong>CV. Aneka Pustaka Multimedia</strong> - Rumah bagi karya-karya inspiratif dan bacaan bermakna.</p>
+        <p>
+          <strong>CV. Aneka Pustaka Multimedia</strong> -
+          Rumah bagi karya-karya inspiratif dan bacaan bermakna.
+        </p>
       </div>
 
       <div class="rekom-buku">
         <h5>Rekomendasi Buku Lainnya</h5>
         <div class="rekom-slider" id="rekom-slider"></div>
       </div>
+
     </div>
 
     <div class="detail-info">
+
       <h2 id="judul-buku" class="detail-title">Judul Buku</h2>
-      <p class="detail-sold">🔖ISBN : <span id="isbn">-</span></p>
+
+      <p class="detail-sold">
+        🔖ISBN : <span id="isbn">-</span>
+      </p>
+
       <h3 id="harga-buku" class="detail-price">Rp. 0</h3>
-      
+
       <div class="action-buttons" style="margin:15px 0;">
+
         <a id="btn-beli" href="#" class="btn btn-success" style="margin-right:10px;">
           <i class="fa-solid fa-cart-shopping"></i> Beli Sekarang
         </a>
+
         <button id="btn-share" class="btn btn-primary">
           <i class="fa-solid fa-share"></i> Bagikan
         </button>
+
       </div>
 
       <div class="detail-description">
+
         <p><strong>Penulis:</strong></p>
         <ol id="daftar-penulis"></ol>
+
         <p><strong>Editor:</strong></p>
         <ol id="editor"></ol>
+
         <p><strong>Ukuran:</strong> <span id="ukuran"></span></p>
         <p><strong>Halaman:</strong> <span id="halaman"></span></p>
         <p><strong>Tahun Terbit:</strong> <span id="tahun"></span></p>
+
         <hr>
+
         <p><strong>Sinopsis:</strong></p>
         <p id="sinopsis"></p>
+
       </div>
+
     </div>
+
   </div>
+
 </section>
 
 <footer class="footer">
+
   <div class="footer-container">
+
     <div class="social-icons">
       <a href="#"><i class="fab fa-facebook-f"></i></a>
       <a href="#"><i class="fab fa-twitter"></i></a>
       <a href="#"><i class="fab fa-instagram"></i></a>
       <a href="#"><i class="fab fa-linkedin-in"></i></a>
     </div>
-    <p class="footer-text">© 2025 Aneka Pustaka Multimedia - All Rights Reserved.</p>
+
+    <p class="footer-text">
+      © 2025 Aneka Pustaka Multimedia - All Rights Reserved.
+    </p>
+
   </div>
+
 </footer>
 
-
+<!-- DATA BUKU -->
 <script src="script/data-buku.js"></script>
 
 <script>
+
+// =========================================================
+// INISIALISASI DATA
+// =========================================================
+
 if (window.dataBuku && !window.daftarBuku) {
   window.daftarBuku = window.dataBuku;
 }
+
+
+// =========================================================
+// UTILITAS
+// =========================================================
 
 function getQueryParam(name) {
   return new URLSearchParams(window.location.search).get(name);
 }
 
-function updateSEO(book, id) {
-  document.title = book.judul + " - Aneka Pustaka Multimedia";
-  document.getElementById("meta-description").setAttribute("content", book.sinopsis.substring(0, 150));
 
-  const fullURL = window.location.origin + "/buku.html?id=" + id;
+// Normalisasi semua kemungkinan format Enter
+function formatJudul(judul) {
+
+  return String(judul || "")
+
+    // Mengubah karakter literal \r\n, \n, dan \r
+    .replace(/\\r\\n|\\n|\\r/g, "\n")
+
+    // Mengubah karakter baris baru asli
+    .replace(/\r\n|\r|\n/g, "\n")
+
+    .trim();
+}
+
+
+// Menampilkan judul dengan baris baru
+function tampilkanJudul(element, judul) {
+
+  const teks = formatJudul(judul);
+
+  element.replaceChildren();
+
+  const baris = teks.split("\n");
+
+  baris.forEach((isi, index) => {
+
+    if (index > 0) {
+      element.appendChild(document.createElement("br"));
+    }
+
+    element.appendChild(document.createTextNode(isi));
+
+  });
+
+}
+
+
+// =========================================================
+// SEO
+// =========================================================
+
+function updateSEO(book, id) {
+
+  const judul = formatJudul(book.judul);
+  const judulSEO = judul.replace(/\n/g, " ");
+  const sinopsis = book.sinopsis || "";
+
+  document.title = judulSEO + " - Aneka Pustaka Multimedia";
+
+  document.getElementById("meta-description")
+    .setAttribute("content", sinopsis.substring(0, 150));
+
+  const fullURL = window.location.origin + "/buku.html?id=" + encodeURIComponent(id);
   const imageURL = window.location.origin + "/images/" + book.gambar;
 
-  document.getElementById("og-title").setAttribute("content", book.judul);
-  document.getElementById("og-desc").setAttribute("content", book.sinopsis.substring(0, 150));
-  document.getElementById("og-image").setAttribute("content", imageURL);
-  document.getElementById("og-url").setAttribute("content", fullURL);
+  document.getElementById("og-title")
+    .setAttribute("content", judulSEO);
 
-  document.getElementById("twitter-title").setAttribute("content", book.judul);
-  document.getElementById("twitter-desc").setAttribute("content", book.sinopsis.substring(0, 150));
-  document.getElementById("twitter-image").setAttribute("content", imageURL);
-  document.getElementById("canonical-link").setAttribute("href", fullURL);
+  document.getElementById("og-desc")
+    .setAttribute("content", sinopsis.substring(0, 150));
+
+  document.getElementById("og-image")
+    .setAttribute("content", imageURL);
+
+  document.getElementById("og-url")
+    .setAttribute("content", fullURL);
+
+  document.getElementById("twitter-title")
+    .setAttribute("content", judulSEO);
+
+  document.getElementById("twitter-desc")
+    .setAttribute("content", sinopsis.substring(0, 150));
+
+  document.getElementById("twitter-image")
+    .setAttribute("content", imageURL);
+
+  document.getElementById("canonical-link")
+    .setAttribute("href", fullURL);
 
   const schema = {
+
     "@context": "https://schema.org",
     "@type": "Book",
-    "name": book.judul,
+
+    "name": judulSEO,
     "image": imageURL,
-    "description": book.sinopsis,
+    "description": sinopsis,
     "isbn": book.isbn || "-",
-    "publisher": { "@type": "Organization", "name": "Aneka Pustaka Multimedia" }
+
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aneka Pustaka Multimedia"
+    }
+
   };
-  document.getElementById("schema-json").textContent = JSON.stringify(schema);
+
+  document.getElementById("schema-json").textContent =
+    JSON.stringify(schema);
+
 }
+
+
+// =========================================================
+// PRODUK TIDAK DITEMUKAN
+// =========================================================
 
 function showNotFound() {
-  document.getElementById('judul-buku').textContent = "Produk tidak ditemukan";
-  document.getElementById('cover-image').src = "images/logocv.png";
+
+  document.getElementById("judul-buku").textContent =
+    "Produk tidak ditemukan";
+
+  document.getElementById("cover-image").src =
+    "images/logocv.png";
+
 }
+
+
+// =========================================================
+// TAMPILKAN DETAIL BUKU
+// =========================================================
 
 function populate(book, id) {
-  document.getElementById('judul-buku').textContent = book.judul;
-  document.getElementById('isbn').textContent = book.isbn;
-  document.getElementById('harga-buku').textContent = book.harga;
-  document.getElementById('ukuran').textContent = book.ukuran;
-  document.getElementById('halaman').textContent = book.halaman;
-  document.getElementById('tahun').textContent = book.tahun;
-  document.getElementById('sinopsis').textContent = book.sinopsis;
 
-  const list = document.getElementById('daftar-penulis');
-  list.innerHTML = "";
-  book.penulis.forEach(n => {
-    const li = document.createElement('li');
+  // Judul buku
+  tampilkanJudul(
+    document.getElementById("judul-buku"),
+    book.judul
+  );
+
+
+  // Informasi utama
+  document.getElementById("isbn").textContent = book.isbn || "-";
+
+  document.getElementById("harga-buku").textContent =
+    book.harga || "-";
+
+  document.getElementById("ukuran").textContent =
+    book.ukuran || "-";
+
+  document.getElementById("halaman").textContent =
+    book.halaman || "-";
+
+  document.getElementById("tahun").textContent =
+    book.tahun || "-";
+
+  document.getElementById("sinopsis").textContent =
+    book.sinopsis || "";
+
+
+  // =====================================================
+  // DAFTAR PENULIS
+  // =====================================================
+
+  const list = document.getElementById("daftar-penulis");
+
+  list.replaceChildren();
+
+  (Array.isArray(book.penulis) ? book.penulis : []).forEach(n => {
+
+    const li = document.createElement("li");
+
     li.textContent = n;
+
     list.appendChild(li);
+
   });
-  
-  const list2 = document.getElementById('editor');
-  list2.innerHTML = "";
-  book.editor.forEach(n => {
-    const li2 = document.createElement('li');
-    li2.textContent = n;
-    list2.appendChild(li2);
+
+
+  // =====================================================
+  // DAFTAR EDITOR
+  // =====================================================
+
+  const list2 = document.getElementById("editor");
+
+  list2.replaceChildren();
+
+  (Array.isArray(book.editor) ? book.editor : []).forEach(n => {
+
+    const li = document.createElement("li");
+
+    li.textContent = n;
+
+    list2.appendChild(li);
+
   });
+
+
+  // =====================================================
+  // TOMBOL BELI
+  // =====================================================
 
   const btnBeli = document.getElementById("btn-beli");
-  btnBeli.href = "form-pemesanan.html?buku=" + encodeURIComponent(book.judul);
 
-  const cover = document.getElementById('cover-image');
+  btnBeli.href =
+    "form-pemesanan.html?buku=" +
+    encodeURIComponent(formatJudul(book.judul).replace(/\n/g, " "));
+
+
+  // =====================================================
+  // GAMBAR SAMPUL
+  // =====================================================
+
+  const cover = document.getElementById("cover-image");
+
   cover.style.opacity = "0";
-  cover.onload = () => { cover.style.opacity = "1"; };
-  cover.src = "images/" + book.gambar;
-  cover.alt = book.judul;
-  
-const slider = document.getElementById('rekom-slider');
-if (slider && Array.isArray(window.daftarBuku)) {
-  slider.innerHTML = "";
 
-  const rekomBuku = window.daftarBuku.filter(b => b.id !== id).slice(0, 6);
-  rekomBuku.forEach(b => {
-    const img = document.createElement('img');
-    img.src = 'images/' + b.gambar;
-    img.alt = b.judul;
-    img.title = b.judul;
-    img.onclick = () => window.location.href = 'buku.html?id=' + encodeURIComponent(b.id);
-    slider.appendChild(img);
-  });
-}
-  
+  cover.onload = () => {
+    cover.style.opacity = "1";
+  };
+
+  cover.onerror = () => {
+    cover.style.opacity = "1";
+    cover.alt = "Gambar sampul tidak ditemukan";
+  };
+
+  cover.src = "images/" + book.gambar;
+
+  cover.alt = formatJudul(book.judul).replace(/\n/g, " ");
+
+
+  // =====================================================
+  // REKOMENDASI BUKU
+  // =====================================================
+
+  const slider = document.getElementById("rekom-slider");
+
+  if (slider && Array.isArray(window.daftarBuku)) {
+
+    slider.replaceChildren();
+
+    const rekomBuku = window.daftarBuku
+      .filter(b => b.id !== id)
+      .slice(0, 6);
+
+    rekomBuku.forEach(b => {
+
+      const img = document.createElement("img");
+
+      img.src = "images/" + b.gambar;
+
+      img.alt = formatJudul(b.judul).replace(/\n/g, " ");
+
+      img.title = formatJudul(b.judul).replace(/\n/g, " ");
+
+      img.onclick = () => {
+
+        window.location.href =
+          "buku.html?id=" + encodeURIComponent(b.id);
+
+      };
+
+      slider.appendChild(img);
+
+    });
+
+  }
+
+
+  // =====================================================
+  // PERBARUI SEO
+  // =====================================================
+
   updateSEO(book, id);
+
 }
+
+
+// =========================================================
+// INISIALISASI HALAMAN
+// =========================================================
 
 (function() {
-  const id = getQueryParam('id');
-  const buku = window.daftarBuku.find(b => b.id === id);
+
+  const id = getQueryParam("id");
+
+  const buku = Array.isArray(window.daftarBuku)
+    ? window.daftarBuku.find(b => b.id === id)
+    : null;
+
+
   if (!buku) {
+
     showNotFound();
+
     return;
+
   }
+
+
   populate(buku, id);
 
+
+  // =====================================================
+  // TOMBOL SHARE
+  // =====================================================
+
   document.getElementById("btn-share").addEventListener("click", () => {
+
+    const judul = formatJudul(buku.judul).replace(/\n/g, " ");
+
     if (navigator.share) {
+
       navigator.share({
-        title: buku.judul,
-        text: "Cek buku ini: " + buku.judul,
+
+        title: judul,
+
+        text: "Cek buku ini: " + judul,
+
         url: window.location.href
+
+      }).catch(error => {
+
+        if (error.name !== "AbortError") {
+          console.error("Gagal membagikan:", error);
+        }
+
       });
+
     } else {
+
       alert("Fitur share tidak tersedia di browser ini.");
+
     }
+
   });
+
 })();
+
 </script>
 
 </body>
